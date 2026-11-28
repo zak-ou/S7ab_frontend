@@ -1,0 +1,50 @@
+import { listingHref, queryFromPage } from "@/features/search/listing-url";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { FavoriteButton } from "@/features/favorites/components/FavoriteButton";
+import { ListingImage } from "@/features/listings/components/ListingImage";
+import { ListingPrice } from "@/features/listings/components/ListingPrice";
+import { ListingStatusBadge } from "@/features/listings/components/ListingStatusBadge";
+import { getListingById } from "@/features/listings/services/listing-data";
+import { listingIntentLabels, listingTypeLabels } from "@/features/listings/types";
+
+export default async function ListingDetailPage({ params, searchParams }: PageProps<"/listings/[id]">) {
+  const { id } = await params;
+  const listing = await getListingById(id);
+  if (!listing) notFound();
+
+  return (
+    <div className="max-w-3xl">
+      <Link href={listingHref("/listings", queryFromPage(await searchParams))} className="mb-6 inline-block font-medium text-emerald-800 underline">
+        Retour aux annonces
+      </Link>
+      <Card className="overflow-hidden">
+        <ListingImage image={listing.image} />
+        <div className="space-y-4 p-5 sm:p-8">
+          <p className="text-sm text-stone-700">Annonce de démonstration</p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{listing.title}</h1>
+          <p className="font-medium text-stone-700">
+            {listing.city}{listing.neighborhood && ` · ${listing.neighborhood}`}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Badge>{listingIntentLabels[listing.intent]}</Badge>
+            <Badge>{listingTypeLabels[listing.type]}</Badge>
+            <ListingStatusBadge status={listing.status} />
+          </div>
+          <p className="leading-relaxed text-stone-700">{listing.description}</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
+            <p>Disponible à partir du {listing.availableFrom}</p>
+            <ListingPrice monthlyBudget={listing.monthlyBudget} />
+            <FavoriteButton
+              listingId={listing.id}
+              listingTitle={listing.title}
+              initialFavorite={listing.initialFavorite}
+            />
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
