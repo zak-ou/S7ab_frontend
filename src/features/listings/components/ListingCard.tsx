@@ -10,7 +10,7 @@ import { ListingPrice } from "./ListingPrice";
 import { ListingStatusBadge } from "./ListingStatusBadge";
 
 export function ListingCard({
-  query = "",
+  query = "", preview = false,
   id,
   title,
   city,
@@ -23,27 +23,28 @@ export function ListingCard({
   intent,
   status,
   initialFavorite,
-}: Listing & { query?: string }) {
+}: Listing & { query?: string; preview?: boolean }) {
   return (
     <Card className="flex h-full flex-col overflow-hidden">
       <ListingImage image={image} />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap gap-2">
           <Badge>{listingIntentLabels[intent]}</Badge>
-          <Badge>{listingTypeLabels[type]}</Badge>
+          {/^\d+$/.test(id) && <Badge>Exemple fictif</Badge>}
+          {type && <Badge>{listingTypeLabels[type]}</Badge>}
           <ListingStatusBadge status={status} />
         </div>
         <h2 className="break-words text-xl font-semibold leading-tight">
-          <Link href={listingHref(`/listings/${encodeURIComponent(id)}`, new URLSearchParams(query))} className="hover:text-emerald-800 hover:underline">
+          {preview ? title : <Link href={listingHref(`/listings/${encodeURIComponent(id)}`, new URLSearchParams(query))} className="hover:text-emerald-800 hover:underline">
             {title}
-          </Link>
+          </Link>}
         </h2>
         <p className="text-sm font-medium text-stone-700">{neighborhood ? `${city} · ${neighborhood}` : city}</p>
         <p className="text-sm leading-relaxed text-stone-700">{description}</p>
         <p className="text-sm">Disponible dès le <time dateTime={availableFrom}>{formatDate(new Date(availableFrom))}</time></p>
         <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
           <ListingPrice monthlyBudget={monthlyBudget} />
-          <FavoriteButton listingId={id} listingTitle={title} initialFavorite={initialFavorite} />
+          {!preview && <FavoriteButton listingId={id} listingTitle={title} initialFavorite={initialFavorite} />}
         </footer>
       </div>
     </Card>

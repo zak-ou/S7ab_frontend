@@ -1,10 +1,11 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { redirect } from "next/navigation";
+import { sessionToken } from "@/lib/backend";
+import { PublicationForm } from "@/features/listings/components/PublicationForm";
 
-export default function NewListingPage() {
-  return <section className="max-w-xl space-y-5">
-    <h1 className="text-3xl font-bold">Publier une annonce</h1>
-    <p>La publication ouvrira prochainement. En attendant, vous pouvez consulter les exemples d’annonces de colocation.</p>
-    <Button asChild><Link href="/listings">Explorer les annonces</Link></Button>
+export default async function NewListingPage() {
+  if (!await sessionToken()) redirect("/login?next=publish");
+  return <section className="space-y-5"><h1 className="text-3xl font-bold">Publier une annonce</h1>
+    <p>Présentez votre projet de colocation. Vous pourrez le relire avant de le publier.</p>
+    <PublicationForm />
   </section>;
 }

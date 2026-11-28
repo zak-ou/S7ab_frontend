@@ -6,7 +6,7 @@ export const loginSchema = z.object({
   email,
   password: z.string().min(1, "Saisissez votre mot de passe."),
 });
-export const registerSchema = loginSchema.extend({
+const registrationFields = loginSchema.extend({
   firstName: required,
   lastName: required,
   phone: required.regex(/^\+?[\d\s().-]+$/, "Saisissez un numéro de téléphone valide.")
@@ -14,9 +14,15 @@ export const registerSchema = loginSchema.extend({
   password: z.string().min(8, "Utilisez au moins 8 caractères."),
   confirmation: z.string().min(1, "Confirmez votre mot de passe."),
   profile: z.enum(["student", "intern", "professional"], { error: "Choisissez un type de profil." }),
-}).refine(data => data.password === data.confirmation, {
-  path: ["confirmation"], message: "Les mots de passe doivent être identiques.",
 });
+const confirmPassword = (data: { password: string; confirmation: string }) => data.password === data.confirmation;
+const confirmationError = {
+  path: ["confirmation"], message: "Les mots de passe doivent être identiques.",
+};
+export const registerSchema = registrationFields.refine(confirmPassword, confirmationError);
+export const accountSchema = registrationFields.omit({ profile: true }).extend({
+  password: z.string().min(12, "Utilisez au moins 12 caractères.").refine(v => new TextEncoder().encode(v).length <= 72, "Le mot de passe dépasse 72 octets."),
+}).refine(confirmPassword, confirmationError);
 
 export type LoginValues = z.infer<typeof loginSchema>;
 export type RegisterValues = z.infer<typeof registerSchema>;

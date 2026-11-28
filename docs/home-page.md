@@ -6,6 +6,6 @@ Le formulaire client utilise React Hook Form, zodResolver et le schéma partagé
 
 home-data.ts sélectionne trois exemples dans les données de démonstration des annonces. ListingGrid réutilise les cartes et badges du domaine. Une future source serveur pourra remplacer cette sélection.
 
-Le bouton de publication ouvre /my-listings/new, qui indique le statut de cette fonctionnalité. Les inscriptions et les annonces restent des démonstrations locales.
+Le bouton de publication ouvre /my-listings/new, qui invite le visiteur à se connecter puis ouvre le formulaire avec aperçu. Les trois cartes de la vitrine restent des exemples fictifs.
 
 Le visuel du hero est une photographie illustrative de salon, servie localement en WebP avec next/image. Source : https://images.unsplash.com/photo-1600210492486-724fe5c67fb0 .

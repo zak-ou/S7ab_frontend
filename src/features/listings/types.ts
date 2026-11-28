@@ -22,7 +22,12 @@ export const listingStatusLabels = {
 export type ListingType = keyof typeof listingTypeLabels;
 export type ListingStatus = keyof typeof listingStatusLabels;
 
+export const genderLabels = { ANY: "Sans préférence", WOMEN: "Femmes", MEN: "Hommes" } as const;
+
 export interface Listing {
+  createdAt: string;
+  genderPreference?: keyof typeof genderLabels;
+  petsAllowed?: boolean;
   id: string;
   title: string;
   city: string;
@@ -30,7 +35,7 @@ export interface Listing {
   availableFrom: string;
   monthlyBudget: number;
   description: string;
-  type: ListingType;
+  type?: ListingType;
   intent: ListingIntent;
   status: ListingStatus;
   image?: ImageSource;

@@ -8,8 +8,19 @@ export const intent = z.enum(["", "OFFER", "LOOKING_FOR_ROOMMATE"], { error: "Ch
 export function isInvertedBudget(min?: number, max?: number) {
   return min !== undefined && max !== undefined && min > max;
 }
-export const searchSchema = z.object({
+const baseSearch = z.object({
   city: z.string().trim(), minBudget: budget, maxBudget: budget, availableFrom: availability, listingType: intent,
-}).refine(data => !isInvertedBudget(data.minBudget ? Number(data.minBudget) : undefined, data.maxBudget ? Number(data.maxBudget) : undefined),
-  { path: ["maxBudget"], message: "Le maximum doit être supérieur ou égal au minimum." });
+});
+function validRange(data: z.infer<typeof baseSearch>) {
+  return !isInvertedBudget(data.minBudget ? Number(data.minBudget) : undefined, data.maxBudget ? Number(data.maxBudget) : undefined);
+}
+const rangeError = { path: ["maxBudget"], message: "Le maximum doit être supérieur ou égal au minimum." };
+export const searchSchema = baseSearch.refine(validRange, rangeError);
 export type SearchValues = z.infer<typeof searchSchema>;
+
+export const advancedSearchSchema = baseSearch.extend({
+  neighborhood: z.string().trim(),
+  genderPreference: z.enum(["", "ANY", "WOMEN", "MEN"], { error: "Choisissez une préférence proposée." }),
+  petsAllowed: z.enum(["", "true", "false"], { error: "Choisissez une option pour les animaux." }),
+}).refine(validRange, rangeError);
+export type AdvancedFilters = z.infer<typeof advancedSearchSchema>;

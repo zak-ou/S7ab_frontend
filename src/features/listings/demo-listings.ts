@@ -3,6 +3,9 @@ import type { Listing } from "./types";
 export const demoListings: readonly Listing[] = [
   {
     id: "123",
+    createdAt: "2026-08-14",
+    genderPreference: "ANY",
+    petsAllowed: true,
     availableFrom: "2026-09-01",
     title: "Chambre dans un appartement partagé",
     city: "Casablanca",
@@ -15,6 +18,9 @@ export const demoListings: readonly Listing[] = [
   },
   {
     id: "124",
+    createdAt: "2026-09-19",
+    genderPreference: "WOMEN",
+    petsAllowed: false,
     availableFrom: "2026-10-01",
     title: "Colocation près du tramway",
     city: "Rabat",
@@ -27,6 +33,9 @@ export const demoListings: readonly Listing[] = [
   },
   {
     id: "125",
+    createdAt: "2026-10-02",
+    genderPreference: "MEN",
+    petsAllowed: true,
     availableFrom: "2026-11-01",
     title: "Chambre dans une colocation calme",
     city: "Tanger",

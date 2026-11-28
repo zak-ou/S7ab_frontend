@@ -23,14 +23,14 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
       <Card className="overflow-hidden">
         <ListingImage image={listing.image} />
         <div className="space-y-4 p-5 sm:p-8">
-          <p className="text-sm text-stone-700">Annonce de démonstration</p>
+          <p className="text-sm text-stone-700">{ /^\d+$/.test(id) ? "Annonce de démonstration" : "Annonce publiée" }</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{listing.title}</h1>
           <p className="font-medium text-stone-700">
             {listing.city}{listing.neighborhood && ` · ${listing.neighborhood}`}
           </p>
           <div className="flex flex-wrap gap-2">
             <Badge>{listingIntentLabels[listing.intent]}</Badge>
-            <Badge>{listingTypeLabels[listing.type]}</Badge>
+            {listing.type && <Badge>{listingTypeLabels[listing.type]}</Badge>}
             <ListingStatusBadge status={listing.status} />
           </div>
           <p className="leading-relaxed text-stone-700">{listing.description}</p>

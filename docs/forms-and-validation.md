@@ -6,6 +6,6 @@ Les schémas d’accès sont dans `features/auth/schemas`, ceux de recherche dan
 
 Pour ajouter un formulaire, définir son schéma et ses messages français, exporter son type, puis connecter les champs partagés avec `register` et afficher `errors.champ?.message`. Utiliser `handleSubmit` pour les données validées et désactiver le bouton pendant `isSubmitting`.
 
-Les formulaires d’accès simulent une attente locale. L’adresse erreur@example.test déclenche une erreur générale de connexion. Toute autre adresse valide permet de tester la réussite avec un mot de passe non vide. Les données restent en mémoire et les champs sont vidés après réussite. Le lien de récupération ouvre une page informative.
-
 Exécuter les tests de schémas et de simulation avec `npm test` (Node.js 22.13 ou supérieur).
+
+Les formulaires publics d’inscription et de connexion appellent désormais Spring Boot via des actions serveur. Le schéma accountSchema impose 12 caractères minimum et 72 octets maximum. Le formulaire de publication partage publicationSchema entre le navigateur et le serveur.

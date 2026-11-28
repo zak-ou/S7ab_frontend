@@ -17,7 +17,7 @@ export function ListingGrid({ listings, query = "", loading = false }: {
         <div className="space-y-3 p-5"><div className="h-5 w-3/4 rounded bg-muted" /><div className="h-4 w-1/2 rounded bg-muted" /></div>
       </Card>
     ))}</div></div>;
-  if (!listings.length) return <EmptyState title="Aucune annonce disponible pour le moment." description="Essayez une autre ville." />;
+  if (!listings.length) return <EmptyState title="Aucune annonce disponible pour le moment." description="Aucun résultat pour cette recherche. Essayez de retirer un critère ou de modifier votre budget." />;
   return <ul role="list" className={grid}>
     {listings.map(listing => <li key={listing.id} className="min-w-0"><ListingCard {...listing} query={query} /></li>)}
   </ul>;
