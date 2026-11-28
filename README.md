@@ -15,7 +15,9 @@ Ouvrir [http://localhost:3000](http://localhost:3000).
 
 ## Configuration de l’API
 
-Pour préparer l’intégration future, copier `.env.example` vers `.env.local` et adapter `NEXT_PUBLIC_API_URL`. Indiquer l’URL de base de l’API, y compris le préfixe `/api/v1`. L’exemple utilise `http://localhost:8080/api/v1`.
+Pour activer l’inscription, la connexion et la publication, copier `.env.example` vers `.env.local` et adapter `NEXT_PUBLIC_API_URL`. Indiquer l’URL de base de l’API, y compris le préfixe `/api/v1`. L’exemple utilise `http://localhost:8080/api/v1`.
+
+Le serveur Next.js appelle Spring Boot. Après une inscription et une connexion, la rubrique Mes annonces permet de publier, modifier et retirer une annonce. Le JWT est conservé dans un cookie HttpOnly jusqu’à son expiration. Une nouvelle connexion est alors nécessaire. En production, servir le site en HTTPS.
 
 La variable est facultative pour la page d’accueil. Sa lecture est centralisée dans `src/lib/api-config.ts`. Next.js peut intégrer les variables `NEXT_PUBLIC_` au code envoyé au navigateur lors du build. Utiliser uniquement une URL sans secret.
 
@@ -42,3 +44,9 @@ La variable est facultative pour la page d’accueil. Sa lecture est centralisé
 L’alias `@/*` pointe vers `src/*`.
 
 Voir [le guide d’architecture frontend](docs/frontend-architecture.md) pour les layouts, les composants et l’ajout de fonctionnalités.
+
+## Docker local
+
+Depuis le dossier voisin `s7ab_backend`, lancer `docker compose up -d --build frontend`. Compose démarre également Spring Boot et PostgreSQL. Ouvrir [http://127.0.0.1:3001](http://127.0.0.1:3001). Le port 3001 permet de garder le serveur de développement sur le port 3000. Pour le changer, définir `FRONTEND_PORT` dans le fichier `.env` du backend.
+
+Le conteneur Next.js appelle Spring Boot via `API_SERVER_URL=http://backend:8080/api/v1`. Ce Compose est prévu pour un accès HTTP local. Pour un déploiement HTTPS, garder les cookies sécurisés en omettant `S7HAB_LOCAL_HTTP`.
