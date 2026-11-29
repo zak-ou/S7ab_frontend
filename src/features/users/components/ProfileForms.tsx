@@ -34,7 +34,7 @@ export function ProfileForm({ profile }: { profile?: ProfileDetails }) {
 
 export function PreferencesForm({ initial }: { initial?: Preferences }) {
   const [state, action, pending] = useActionState(savePreferences, { error: "" });
-  return <form action={action} className={panel}>
+  return <form id="preferences" action={action} className={panel}>
     <h2 className="text-xl font-semibold">Préférences privées</h2>
     <Input name="preferredCity" label="Ville recherchée" required maxLength={100} defaultValue={initial?.preferredCity} />
     <Input name="preferredNeighborhood" label="Quartier recherché (facultatif)" maxLength={120} defaultValue={initial?.preferredNeighborhood ?? ""} />

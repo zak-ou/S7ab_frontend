@@ -42,6 +42,7 @@ export async function savePreferences(_previous: { error: string; success?: bool
       ...data, desiredMoveInDate: data.desiredMoveInDate || null, preferredNeighborhood: data.preferredNeighborhood || null,
     });
     revalidatePath("/profile");
+    revalidatePath("/dashboard");
     return { error: "", success: true };
   } catch (error) { return { error: friendlyError(error) }; }
 }
