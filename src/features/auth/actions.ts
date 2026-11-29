@@ -2,7 +2,10 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { api, BackendError, friendlyError, sessionCookie } from "@/lib/backend";
+import { api, BackendError, friendlyError } from "@/lib/backend";
+import { accessCookie, refreshCookie } from "./cookie-names";
+import { safeDestination } from "./destination";
+import { authPost, sessionCookies } from "./session";
 import { loginSchema, accountSchema } from "./schemas/auth";
 
 export async function registerAccount(values: unknown) {
@@ -20,26 +23,24 @@ export async function loginAccount(destination: string, _previous: { error: stri
   const result = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!result.success) return { error: result.error.issues[0].message };
   try {
-    const csrf = await api("/auth/csrf");
-    const { token } = await csrf.json() as { token: string };
-    const cookie = csrf.headers.getSetCookie().map(h => h.split(";")[0]).find(h => h.startsWith("__Host-s7hab-csrf="));
-    if (!cookie) throw new BackendError(503);
-    const response = await api("/auth/login", { method: "POST", headers: {
-      "Content-Type": "application/json", Cookie: cookie, "X-CSRF-TOKEN": token,
-    }, body: JSON.stringify(result.data) });
-    const session = await response.json() as { accessToken: string; expiresIn: number };
-    (await cookies()).set(sessionCookie, session.accessToken, { httpOnly: true, sameSite: "lax", path: "/",
-      secure: process.env.NODE_ENV === "production" && process.env.S7HAB_LOCAL_HTTP !== "1", maxAge: session.expiresIn });
+    const response = await authPost("login", result.data);
+    const store = await cookies();
+    for (const cookie of await sessionCookies(response)) store.set(cookie);
   } catch (error) {
     return { error: error instanceof BackendError && error.status === 401
       ? "Adresse e-mail ou mot de passe incorrect." : friendlyError(error) };
   }
-  const allowed = ["/my-listings/new", "/messages", "/profile", "/profile/verification", "/admin/verifications", "/experiences", "/admin/reviews", "/expenses"].includes(destination) ||
-    /^\/listings\/[\da-f-]{36}$/i.test(destination);
-  redirect(allowed ? destination : "/my-listings");
+  redirect(safeDestination(destination) ?? "/my-listings");
 }
 
 export async function logoutAccount() {
-  (await cookies()).delete(sessionCookie);
+  const store = await cookies();
+  const refresh = store.get(refreshCookie)?.value;
+  if (refresh) {
+    try { await authPost("logout", undefined, refresh); }
+    catch { redirect("/settings?logout=retry"); }
+  }
+  store.delete(accessCookie);
+  store.delete(refreshCookie);
   redirect("/login");
 }

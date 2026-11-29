@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { logoutAccount } from "@/features/auth/actions";
 import { accountNavigation, activeRoute } from "@/constants/navigation";
 
 export function DashboardHeader() {
@@ -18,7 +19,7 @@ export function DashboardHeader() {
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="ghost" aria-haspopup="dialog" onClick={() => setPanel("notifications")}>Notifications</Button>
       <Button variant="outline" aria-haspopup="dialog" onClick={() => setPanel("user")}>
-        <Avatar name="Membre démo" size="sm" /> Mon espace
+        <Avatar name="Membre" size="sm" /> Mon espace
       </Button>
     </div>
     <Modal open={panel !== null} title={panel === "notifications" ? "Notifications" : "Mon espace"} onClose={() => setPanel(null)}>
@@ -26,6 +27,7 @@ export function DashboardHeader() {
         <nav aria-label="Menu utilisateur" className="grid gap-1">
           {accountNavigation.filter(({ href }) => href === "/profile" || href === "/settings").map(({ href, label }) =>
             <Link key={href} href={href} onClick={() => setPanel(null)} className="flex min-h-11 items-center rounded-control px-3 text-primary hover:bg-muted">{label}</Link>)}
+          <form action={logoutAccount}><Button type="submit" variant="ghost">Me déconnecter</Button></form>
         </nav>}
     </Modal>
   </header>;

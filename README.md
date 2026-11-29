@@ -17,7 +17,7 @@ Ouvrir [http://localhost:3000](http://localhost:3000).
 
 Pour activer l’inscription, la connexion et la publication, copier `.env.example` vers `.env.local` et adapter `NEXT_PUBLIC_API_URL`. Indiquer l’URL de base de l’API, y compris le préfixe `/api/v1`. L’exemple utilise `http://localhost:8080/api/v1`.
 
-Le serveur Next.js appelle Spring Boot. Après une inscription et une connexion, la rubrique Mes annonces permet de publier, modifier et retirer une annonce. Le JWT est conservé dans un cookie HttpOnly jusqu’à son expiration. Une nouvelle connexion est alors nécessaire. En production, servir le site en HTTPS.
+Le serveur Next.js appelle Spring Boot. Après une inscription et une connexion, la rubrique Mes annonces permet de publier, modifier et retirer une annonce. Les jetons d’accès et de renouvellement sont conservés dans des cookies HttpOnly. À l’expiration du jeton d’accès, une page privée demande son renouvellement. Si la session a expiré, la connexion reprend la page demandée. La déconnexion révoque le jeton de renouvellement côté Spring Boot et efface les cookies. En production, servir le site en HTTPS.
 
 La variable est facultative pour la page d’accueil. Sa lecture est centralisée dans `src/lib/api-config.ts`. Next.js peut intégrer les variables `NEXT_PUBLIC_` au code envoyé au navigateur lors du build. Utiliser uniquement une URL sans secret.
 

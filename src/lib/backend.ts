@@ -2,9 +2,9 @@ import "server-only";
 import { cookies } from "next/headers";
 import { apiBaseUrl } from "./api-config";
 
-export const sessionCookie = "s7hab-access";
+import { accessCookie } from "@/features/auth/cookie-names";
 export async function sessionToken() {
-  return (await cookies()).get(sessionCookie)?.value;
+  return (await cookies()).get(accessCookie)?.value;
 }
 
 export class BackendError extends Error {

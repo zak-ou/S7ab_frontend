@@ -6,6 +6,9 @@ import { requireSource } from "./tsx-loader.mjs";
 
 const { activeRoute, publicNavigation, accountNavigation } = requireSource("@/constants/navigation");
 const { PublicLayout } = requireSource("@/components/layout/PublicLayout");
+// Isolate the layout rendering from Next.js server actions in the Node test process.
+const authActions = requireSource.resolve("@/features/auth/actions");
+requireSource.cache[authActions] = { exports: { logoutAccount: async () => {} } };
 const { default: AccountLayout } = requireSource("@/app/(account)/layout");
 const { PathnameContext } = requireSource("next/dist/shared/lib/hooks-client-context.shared-runtime");
 
