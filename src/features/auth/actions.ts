@@ -34,7 +34,7 @@ export async function loginAccount(destination: string, _previous: { error: stri
     return { error: error instanceof BackendError && error.status === 401
       ? "Adresse e-mail ou mot de passe incorrect." : friendlyError(error) };
   }
-  const allowed = ["/my-listings/new", "/messages"].includes(destination) ||
+  const allowed = ["/my-listings/new", "/messages", "/profile"].includes(destination) ||
     /^\/listings\/[\da-f-]{36}$/i.test(destination);
   redirect(allowed ? destination : "/my-listings");
 }

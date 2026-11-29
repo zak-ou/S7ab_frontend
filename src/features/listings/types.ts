@@ -25,6 +25,7 @@ export type ListingStatus = keyof typeof listingStatusLabels;
 export const genderLabels = { ANY: "Sans préférence", WOMEN: "Femmes", MEN: "Hommes" } as const;
 
 export interface Listing {
+  ownerId?: string;
   createdAt: string;
   genderPreference?: keyof typeof genderLabels;
   petsAllowed?: boolean;

@@ -39,6 +39,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
             <p>Disponible à partir du {listing.availableFrom}</p>
             <ListingPrice monthlyBudget={listing.monthlyBudget} />
             {!/^\d+$/.test(id) && <ContactButton id={id} />}
+            {listing.ownerId && <Link className="text-primary underline" href={"/users/" + listing.ownerId}>Voir le profil du propriétaire</Link>}
             <FavoriteButton
               listingId={listing.id}
               listingTitle={listing.title}

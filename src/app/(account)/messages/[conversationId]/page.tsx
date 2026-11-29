@@ -24,6 +24,7 @@ export default async function Page({ params, searchParams }: PageProps<"/message
     <Link className="text-primary underline" href="/messages">Retour aux messages</Link>
     <h1 className="break-words text-3xl font-bold">Conversation avec {thread.otherParticipant.firstName}</h1>
     {thread.listing.visible ? <Link className="underline" href={"/listings/" + thread.listing.id}>{thread.listing.title}</Link> : <p>{thread.listing.title} · Annonce indisponible</p>}
+    <Link className="block text-primary underline" href={"/users/" + thread.otherParticipant.id}>Voir le profil de {thread.otherParticipant.firstName}</Link>
     {!page && thread.unreadCount > 0 && <ReadReceipt id={id} />}
     {!history.items.length && <p>Envoyez un premier message pour commencer la conversation.</p>}
     <ol className="space-y-3">{history.items.toReversed().map(message => {

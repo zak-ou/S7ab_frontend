@@ -3,7 +3,7 @@ import { api, memberApi } from "@/lib/backend";
 import type { Listing, ListingIntent } from "../types";
 
 export interface StoredListing {
-  id: string; title: string; description: string; listingType: ListingIntent;
+  id: string; ownerId: string; title: string; description: string; listingType: ListingIntent;
   city: string; neighborhood: string | null; monthlyBudget: number; availableFrom: string;
   createdAt: string; status: "DRAFT" | "ACTIVE" | "PAUSED" | "CLOSED";
   petsAllowed: boolean; genderPreference: "ANY" | "WOMAN" | "MAN" | "NON_BINARY" | "OTHER";
@@ -12,7 +12,7 @@ export interface StoredListing {
 interface ApiPage { items: StoredListing[]; totalPages: number }
 
 export function asListing(item: StoredListing): Listing {
-  return { id: item.id, title: item.title, description: item.description, intent: item.listingType,
+  return { id: item.id, ownerId: item.ownerId, title: item.title, description: item.description, intent: item.listingType,
     city: item.city, neighborhood: item.neighborhood ?? undefined, monthlyBudget: item.monthlyBudget,
     availableFrom: item.availableFrom, createdAt: item.createdAt, petsAllowed: item.petsAllowed,
     genderPreference: item.genderPreference === "ANY" ? "ANY" : item.genderPreference === "WOMAN" ? "WOMEN" :
