@@ -1,3 +1,4 @@
+import { ContactButton } from "@/features/messaging/components/MessageForms";
 import { listingHref, queryFromPage } from "@/features/search/listing-url";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,6 +38,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
             <p>Disponible à partir du {listing.availableFrom}</p>
             <ListingPrice monthlyBudget={listing.monthlyBudget} />
+            {!/^\d+$/.test(id) && <ContactButton id={id} />}
             <FavoriteButton
               listingId={listing.id}
               listingTitle={listing.title}

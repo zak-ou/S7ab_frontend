@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/Input";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { loginAccount } from "../actions";
 
-export function LoginForm({ publish = false }: { publish?: boolean }) {
-  const [state, action, pending] = useActionState(loginAccount.bind(null, publish), { error: "" });
+export function LoginForm({ destination = "/my-listings" }: { destination?: string }) {
+  const [state, action, pending] = useActionState(loginAccount.bind(null, destination), { error: "" });
 
   return (
     <form action={action} className="my-6 max-w-lg space-y-4 rounded-2xl border border-stone-200 bg-white p-6">

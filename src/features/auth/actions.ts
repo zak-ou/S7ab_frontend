@@ -16,7 +16,7 @@ export async function registerAccount(values: unknown) {
   } catch (error) { return { error: friendlyError(error) }; }
 }
 
-export async function loginAccount(publish: boolean, _previous: { error: string }, form: FormData) {
+export async function loginAccount(destination: string, _previous: { error: string }, form: FormData) {
   const result = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!result.success) return { error: result.error.issues[0].message };
   try {
@@ -34,7 +34,9 @@ export async function loginAccount(publish: boolean, _previous: { error: string 
     return { error: error instanceof BackendError && error.status === 401
       ? "Adresse e-mail ou mot de passe incorrect." : friendlyError(error) };
   }
-  redirect(publish === true ? "/my-listings/new" : "/my-listings");
+  const allowed = ["/my-listings/new", "/messages"].includes(destination) ||
+    /^\/listings\/[\da-f-]{36}$/i.test(destination);
+  redirect(allowed ? destination : "/my-listings");
 }
 
 export async function logoutAccount() {
