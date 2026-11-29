@@ -10,6 +10,7 @@ const { UserCard } = require("@/features/users/components/UserCard");
 const { ReviewCard } = require("@/features/reviews/components/ReviewCard");
 const { ConversationCard } = require("@/features/messaging/components/ConversationCard");
 const { ListingGrid } = require("@/features/listings/components/ListingGrid");
+const { AppRouterContext } = require("next/dist/shared/lib/app-router-context.shared-runtime");
 const { FavoritesProvider } = require("@/features/favorites/components/FavoritesProvider");
 const { demoListings } = require("@/features/listings/demo-listings");
 const render = (component, props) => renderToStaticMarkup(createElement(component, props));
@@ -35,6 +36,7 @@ test("Conversations avec et sans message", () => {
 test("Grille vide, squelettes et cartes", () => {
   assert.match(render(ListingGrid, { listings: [] }), /Aucune annonce/);
   assert.match(render(ListingGrid, { listings: [], loading: true }), /role="status"/);
-  const html = renderToStaticMarkup(createElement(FavoritesProvider, null, createElement(ListingGrid, { listings: demoListings })));
+  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: {} },
+    createElement(FavoritesProvider, null, createElement(ListingGrid, { listings: demoListings }))));
   for (const field of ["DH", "Réservée", "Disponible", demoListings[0].availableFrom, demoListings[2].title]) assert.ok(html.includes(field), field);
 });

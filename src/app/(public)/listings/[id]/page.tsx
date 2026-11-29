@@ -1,3 +1,4 @@
+import { markFavorites } from "@/features/favorites/server";
 import { hasVerifiedDocument } from "@/features/verification/server";
 import { ContactButton } from "@/features/messaging/components/MessageForms";
 import { listingHref, queryFromPage } from "@/features/search/listing-url";
@@ -16,6 +17,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
   const { id } = await params;
   const listing = await getListingById(id);
   if (!listing) notFound();
+  const [favorite] = await markFavorites([listing]);
   const verified = listing.ownerId && await hasVerifiedDocument(listing.ownerId);
 
   return (
@@ -49,7 +51,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
             <FavoriteButton
               listingId={listing.id}
               listingTitle={listing.title}
-              initialFavorite={listing.initialFavorite}
+              initialFavorite={favorite.initialFavorite}
             />
           </div>
         </div>

@@ -10,6 +10,7 @@ export const accountNavigation = [
   { href: "/dashboard", label: "Tableau de bord" },
   { href: "/profile", label: "Mon profil" },
   { href: "/my-listings", label: "Mes annonces" },
+  { href: "/favorites", label: "Mes favoris" },
   { href: "/messages", label: "Mes messages" },
   { href: "/expenses", label: "Mes dépenses" },
   { href: "/settings", label: "Paramètres" },

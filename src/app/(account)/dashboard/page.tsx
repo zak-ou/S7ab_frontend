@@ -1,3 +1,4 @@
+import { markFavorites } from "@/features/favorites/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/Button";
@@ -18,6 +19,7 @@ export default async function Page({ searchParams }: PageProps<"/dashboard">) {
   });
   if (page > 0 && (!result || page >= result.totalPages)) redirect("/dashboard");
   const items = result?.items.flatMap(item => item.listing ? [{ ...item, listing: item.listing }] : []) ?? [];
+  const favorites = new Map((await markFavorites(items.map(item => item.listing))).map(item => [item.id, item.initialFavorite]));
   return <section className="space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div>
@@ -35,7 +37,7 @@ export default async function Page({ searchParams }: PageProps<"/dashboard">) {
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {items.map(item => <li key={item.listing.id} className="flex min-w-0 flex-col gap-3">
           <MatchReasons score={item.score} criteria={item.criteria} />
-          <div className="flex-1"><ListingCard {...item.listing} /></div>
+          <div className="flex-1"><ListingCard {...item.listing} initialFavorite={favorites.get(item.listing.id)} /></div>
         </li>)}
       </ul>
     </FavoritesProvider>}

@@ -1,4 +1,4 @@
-const areas = new Set(["dashboard", "profile", "my-listings", "messages", "expenses", "settings", "experiences"]);
+const areas = new Set(["dashboard", "profile", "my-listings", "messages", "expenses", "settings", "experiences", "favorites", "listings"]);
 const uuid = "[0-9a-fA-F-]{36}";
 const detail = new RegExp(`^/(?:messages/${uuid}|expenses/${uuid}|my-listings/${uuid}/(?:edit|photos)|listings/${uuid})$`);
 

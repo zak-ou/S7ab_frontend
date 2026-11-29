@@ -1,3 +1,4 @@
+import { markFavorites } from "@/features/favorites/server";
 import { redirect } from "next/navigation";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { ListingFilterPanel } from "@/features/listings/components/ListingFilterPanel";
@@ -15,6 +16,7 @@ export default async function ListingsPage({ searchParams }: PageProps<"/listing
     redirect(listingHref("/listings", updateSearch(query, { page: result.number })));
   }
 
+  const listings = result ? await markFavorites(result.content) : [];
   return <>
     <h1 className="text-4xl font-bold tracking-tight">Annonces de colocation</h1>
     <p className="mt-3 text-stone-700">Les annonces de démonstration portent le badge « Exemple fictif ».</p>
@@ -22,7 +24,7 @@ export default async function ListingsPage({ searchParams }: PageProps<"/listing
     {error && <ErrorState title="Critères invalides" description={error} />}
     {result && <section aria-labelledby="listing-count">
       <h2 id="listing-count" className="mb-4 text-xl font-semibold">{result.totalElements} annonce{result.totalElements > 1 ? "s" : ""}</h2>
-      <ListingGrid listings={result.content} query={query.toString()} />
+      <ListingGrid listings={listings} query={query.toString()} />
       <ListingPagination result={result} query={query.toString()} />
     </section>}
   </>;
