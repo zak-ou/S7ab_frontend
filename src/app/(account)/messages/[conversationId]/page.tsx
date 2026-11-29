@@ -1,3 +1,4 @@
+import { InvitationForm } from "@/features/reviews/components/ExperienceForms";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
@@ -40,5 +41,6 @@ export default async function Page({ params, searchParams }: PageProps<"/message
       {page > 0 && <Link className="underline" href={href + "?page=" + (page - 1)}>Messages plus récents</Link>}
     </nav>
     {page === 0 && <MessageComposer id={id} />}
+    <InvitationForm participant={thread.otherParticipant.id} />
   </section>;
 }

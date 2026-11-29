@@ -15,6 +15,7 @@ export default async function Page({ searchParams }: PageProps<"/messages">) {
   if (page && page >= result.totalPages) redirect("/messages");
   return <section className="space-y-5">
     <h1 className="text-3xl font-bold">Mes messages</h1>
+    <Link className="text-primary underline" href="/experiences">Mes colocations</Link>
     {!result.items.length && <EmptyState title="Aucune conversation pour le moment" description="Contactez un propriétaire depuis une annonce pour commencer." action={<Link className="underline" href="/listings">Explorer les annonces</Link>} />}
     <ul className="space-y-3">{result.items.map(thread => <li key={thread.id}>
       <Link href={"/messages/" + thread.id} className="block space-y-1 break-words rounded-panel border border-border bg-white p-4 hover:border-primary">

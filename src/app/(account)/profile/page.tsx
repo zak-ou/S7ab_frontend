@@ -21,6 +21,7 @@ export default async function Page() {
   return <section className="space-y-5">
     <h1 className="text-3xl font-bold">Mon profil</h1>
     <Link className="mr-4 inline-block text-primary underline" href="/profile/verification">Faire vérifier mon profil</Link>
+    <Link className="mr-4 inline-block text-primary underline" href="/experiences">Mes colocations</Link>
     {profile && <Link className="inline-block text-primary underline" href={"/users/" + profile.userId}>Voir mon profil public</Link>}
     <div className="grid items-start gap-5 xl:grid-cols-2">
       <ProfileForm profile={profile} />
