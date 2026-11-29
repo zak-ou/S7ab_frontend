@@ -27,6 +27,7 @@ export default async function MyListings() {
         {item.status === "ACTIVE" && <Button asChild variant="outline"><Link href={"/listings/" + item.id}>Voir la fiche</Link></Button>}
         {item.status !== "CLOSED" && <Button asChild variant="secondary"><Link href={"/my-listings/" + item.id + "/edit"}>
           {item.status === "ACTIVE" ? "Modifier" : "Relire et publier"}</Link></Button>}
+        <Button asChild variant="outline"><Link href={"/my-listings/" + item.id + "/photos"}>Gérer les photos</Link></Button>
         {item.status === "ACTIVE" && <WithdrawButton id={item.id} title={item.title} />}
       </div></Card>)}
   </section>;

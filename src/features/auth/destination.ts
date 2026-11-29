@@ -1,6 +1,6 @@
 const areas = new Set(["dashboard", "profile", "my-listings", "messages", "expenses", "settings", "experiences"]);
 const uuid = "[0-9a-fA-F-]{36}";
-const detail = new RegExp(`^/(?:messages/${uuid}|expenses/${uuid}|my-listings/${uuid}/edit|listings/${uuid})$`);
+const detail = new RegExp(`^/(?:messages/${uuid}|expenses/${uuid}|my-listings/${uuid}/(?:edit|photos)|listings/${uuid})$`);
 
 export function safeDestination(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 1500 || !value.startsWith("/") || /[\\\u0000-\u001f\u007f#]/.test(value)) return;

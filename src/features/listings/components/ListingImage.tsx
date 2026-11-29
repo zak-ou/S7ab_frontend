@@ -8,6 +8,7 @@ export function ListingImage({ image }: { image?: ImageSource }) {
         <Image
           src={image.src}
           alt={image.alt}
+          unoptimized={image.unoptimized}
           width={image.width}
           height={image.height}
           sizes="(min-width: 1280px) 368px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"

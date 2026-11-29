@@ -40,5 +40,6 @@ export interface Listing {
   intent: ListingIntent;
   status: ListingStatus;
   image?: ImageSource;
+  gallery?: ImageSource[];
   initialFavorite?: boolean;
 }

@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { saveListing } from "../actions";
 import { publicationSchema, type PublicationValues } from "../schemas/publication";
+import { PhotoManager } from "./PhotoManager";
 import { ListingCard } from "./ListingCard";
 
 export function PublicationForm({ initial, id }: { initial?: PublicationValues; id?: string }) {
@@ -36,6 +37,7 @@ export function PublicationForm({ initial, id }: { initial?: PublicationValues; 
   if (saved) return <section className="space-y-5 rounded-panel border border-border bg-white p-6">
     <h2 role="status" className="text-2xl font-semibold">{saved.active ? "Votre annonce est publiée" : "Brouillon enregistré"}</h2>
     {error && <p role="alert">{error}</p>}
+    {id ? <Button asChild variant="outline"><Link href={"/my-listings/" + saved.id + "/photos"}>Gérer les photos</Link></Button> : <PhotoManager id={saved.id} />}
     <div className="flex flex-wrap gap-4">
       {saved.active && <Button asChild><Link href={"/listings/" + saved.id}>Voir la fiche</Link></Button>}
       <Button asChild variant="outline"><Link href="/my-listings">Mes annonces</Link></Button>

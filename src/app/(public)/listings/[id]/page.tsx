@@ -25,6 +25,9 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
       </Link>
       <Card className="overflow-hidden">
         <ListingImage image={listing.image} />
+        {listing.gallery && listing.gallery.length > 1 && <ul aria-label="Autres photos du logement" className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-3">
+          {listing.gallery.slice(1).map(image => <li className="overflow-hidden rounded-control" key={image.src}><ListingImage image={image} /></li>)}
+        </ul>}
         <div className="space-y-4 p-5 sm:p-8">
           <p className="text-sm text-stone-700">{ /^\d+$/.test(id) ? "Annonce de démonstration" : "Annonce publiée" }</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{listing.title}</h1>
