@@ -1,3 +1,4 @@
+import { hasVerifiedDocument } from "@/features/verification/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -14,11 +15,12 @@ export default async function Page({ params }: PageProps<"/users/[id]">) {
     throw error;
   });
   const { firstName, city, bio, profileType }: PublicProfile = await response.json();
+  const verified = await hasVerifiedDocument(id);
   return <section className="max-w-2xl space-y-4">
     <Link className="text-primary underline" href="/listings">Voir les annonces</Link>
     <Card className="space-y-4 p-6">
       <h1 className="break-words text-3xl font-bold">{firstName}</h1>
-      <div className="flex flex-wrap items-center gap-3"><Badge>{profileTypes[profileType]}</Badge><p>{city}</p></div>
+      <div className="flex flex-wrap items-center gap-3"><Badge>{profileTypes[profileType]}</Badge><p>{city}</p>{verified && <Badge tone="accent">Profil vérifié</Badge>}</div>
       {bio && <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{bio}</p>}
     </Card>
   </section>;

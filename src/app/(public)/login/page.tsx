@@ -7,7 +7,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const query = await searchParams;
   const contact = z.uuid().safeParse(query.contact).data;
   const destination = contact ? "/listings/" + contact : query.next === "publish" ? "/my-listings/new" :
-    query.next === "messages" ? "/messages" : query.next === "profile" ? "/profile" : "/my-listings";
+    query.next === "messages" ? "/messages" : query.next === "profile" ? "/profile" : query.next === "verification" ? "/profile/verification" :
+    query.next === "moderation" ? "/admin/verifications" : "/my-listings";
   if ("email" in query || "password" in query) redirect(contact ? "/login?contact=" + contact : query.next === "publish" ? "/login?next=publish" : "/login");
   return (
     <div className="max-w-2xl">

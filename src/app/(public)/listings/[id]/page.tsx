@@ -1,3 +1,4 @@
+import { hasVerifiedDocument } from "@/features/verification/server";
 import { ContactButton } from "@/features/messaging/components/MessageForms";
 import { listingHref, queryFromPage } from "@/features/search/listing-url";
 import Link from "next/link";
@@ -15,6 +16,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
   const { id } = await params;
   const listing = await getListingById(id);
   if (!listing) notFound();
+  const verified = listing.ownerId && await hasVerifiedDocument(listing.ownerId);
 
   return (
     <div className="max-w-3xl">
@@ -33,6 +35,7 @@ export default async function ListingDetailPage({ params, searchParams }: PagePr
             <Badge>{listingIntentLabels[listing.intent]}</Badge>
             {listing.type && <Badge>{listingTypeLabels[listing.type]}</Badge>}
             <ListingStatusBadge status={listing.status} />
+            {verified && <Badge tone="accent">Profil vérifié</Badge>}
           </div>
           <p className="leading-relaxed text-stone-700">{listing.description}</p>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
