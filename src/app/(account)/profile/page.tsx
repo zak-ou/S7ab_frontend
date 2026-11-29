@@ -25,7 +25,11 @@ export default async function Page() {
     {profile && <Link className="inline-block text-primary underline" href={"/users/" + profile.userId}>Voir mon profil public</Link>}
     <div className="grid items-start gap-5 xl:grid-cols-2">
       <ProfileForm profile={profile} />
-      <PreferencesForm initial={preferences} />
+      {profile ? <PreferencesForm initial={preferences} /> :
+        <section id="preferences" className="rounded-panel border border-border bg-white p-5">
+          <h2 className="text-xl font-semibold">Préférences privées</h2>
+          <p className="mt-2">Enregistrez d’abord votre présentation publique pour renseigner vos préférences.</p>
+        </section>}
     </div>
   </section>;
 }
