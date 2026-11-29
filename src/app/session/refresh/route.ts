@@ -2,18 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { BackendError } from "@/lib/backend";
 import { accessCookie, refreshCookie } from "@/features/auth/cookie-names";
 import { safeDestination, sessionLink } from "@/features/auth/destination";
-import { authPost, sessionCookies } from "@/features/auth/session";
-
-type Rotation = ReturnType<typeof sessionCookies>;
-const inFlight = new Map<string, Rotation>();
-
-function rotate(token: string): Rotation {
-  const pending = inFlight.get(token);
-  if (pending) return pending;
-  const next = authPost("refresh", undefined, token).then(sessionCookies).finally(() => inFlight.delete(token));
-  inFlight.set(token, next);
-  return next;
-}
+import { rotateSession } from "@/features/auth/session";
 
 export async function GET(request: NextRequest) {
   const destination = safeDestination(request.nextUrl.searchParams.get("returnTo")) ?? "/my-listings";
@@ -27,7 +16,7 @@ export async function GET(request: NextRequest) {
   if (!token) return redirect(login);
 
   try {
-    const cookies = await rotate(token);
+    const cookies = await rotateSession(token);
     const response = redirect(destination);
     cookies.forEach(cookie => response.cookies.set(cookie));
     return response;

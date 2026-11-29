@@ -34,3 +34,14 @@ export async function sessionCookies(response: Response) {
     { ...cookieOptions, name: refreshCookie, value: refresh, maxAge: lifetime },
   ];
 }
+
+type Rotation = ReturnType<typeof sessionCookies>;
+const inFlight = new Map<string, Rotation>();
+
+export function rotateSession(token: string): Rotation {
+  const pending = inFlight.get(token);
+  if (pending) return pending;
+  const next = authPost("refresh", undefined, token).then(sessionCookies).finally(() => inFlight.delete(token));
+  inFlight.set(token, next);
+  return next;
+}
