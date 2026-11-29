@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { NotificationPreferencesLoading, NotificationPreferencesSection } from "@/features/notifications/components/NotificationPreferencesSection";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BackendError, memberApi } from "@/lib/backend";
@@ -21,6 +23,7 @@ export default async function Page({ searchParams }: PageProps<"/settings">) {
       <Link className="block text-primary underline" href="/profile">Modifier mon profil et mes préférences</Link>
       <Link className="block text-primary underline" href="/profile/verification">Suivre ma vérification</Link>
     </Card>
+    <Suspense fallback={<NotificationPreferencesLoading />}><NotificationPreferencesSection /></Suspense>
     <Card className="space-y-3 p-5">
       <h2 className="text-xl font-semibold">Session</h2>
       {logoutFailed && <p role="alert">La révocation de votre session a échoué. Réessayez.</p>}
