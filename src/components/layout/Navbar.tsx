@@ -41,7 +41,7 @@ export function Navbar({ area = "public" }: { area?: "public" | "account" }) {
                     href={href}
                     aria-current={current}
                     onClick={() => setIsOpen(false)}
-                    className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-emerald-50 hover:text-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-800 ${current ? "bg-emerald-50 text-emerald-900" : "text-stone-700"}`}
+                    className={`flex min-h-11 items-center rounded-control border px-3 text-sm font-semibold hover:bg-emerald-50 hover:text-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-800 ${current ? "border-primary/20 bg-emerald-50 text-emerald-900" : "border-transparent text-stone-700"}`}
                   >
                     {label}
                   </Link>

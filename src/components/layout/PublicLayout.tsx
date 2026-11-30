@@ -9,7 +9,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         Aller au contenu
       </a>
       <header><Navbar /></header>
-      <main id="main-content" className="mx-auto w-full min-w-0 max-w-shell flex-1 px-4 py-8 sm:px-8 sm:py-12 lg:py-16">
+      <main id="main-content" className="mx-auto w-full min-w-0 max-w-shell flex-1 px-4 py-8 sm:px-8 sm:py-10 lg:py-12">
         {children}
       </main>
       <Footer />
