@@ -2,6 +2,9 @@ export const publicNavigation = [
   { href: "/", label: "Accueil" },
   { href: "/listings", label: "Explorer les annonces" },
   { href: "/about", label: "Comment ça marche" },
+] as const;
+
+export const guestNavigation = [
   { href: "/login", label: "Connexion" },
   { href: "/register", label: "Inscription" },
 ] as const;

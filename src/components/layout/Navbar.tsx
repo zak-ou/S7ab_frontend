@@ -4,13 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { accountNavigation, activeRoute, publicNavigation } from "@/constants/navigation";
+import { accountNavigation, activeRoute, guestNavigation, publicNavigation } from "@/constants/navigation";
 
-export function Navbar({ area = "public" }: { area?: "public" | "account" }) {
+export function Navbar({ area = "public", hasSession = false }: { area?: "public" | "account"; hasSession?: boolean }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
   const toggle = useRef<HTMLDivElement>(null);
+
+  const links = area === "account"
+    ? accountNavigation
+    : [...publicNavigation, ...(hasSession ? [{ href: "/dashboard", label: "Mon espace" }] : guestNavigation)];
 
   return (
     <div
@@ -32,7 +36,7 @@ export function Navbar({ area = "public" }: { area?: "public" | "account" }) {
         </div>
         <nav id={menuId} aria-label={area === "public" ? "Navigation principale" : "Espace membre"} className={`${isOpen ? "block" : "hidden"} w-full lg:block lg:w-auto`}>
           <ul className={`mt-3 flex flex-col gap-1 lg:mt-0 ${area === "public" ? "lg:flex-row" : ""}`}>
-            {(area === "public" ? publicNavigation : accountNavigation).map(({ href, label }) => {
+            {links.map(({ href, label }) => {
               const current = activeRoute(pathname, href);
 
               return (
