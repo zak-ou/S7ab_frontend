@@ -50,3 +50,11 @@ Voir [le guide d’architecture frontend](docs/frontend-architecture.md) pour le
 Depuis le dossier voisin `s7ab_backend`, lancer `docker compose up -d --build frontend`. Compose démarre également Spring Boot et PostgreSQL. Ouvrir [http://127.0.0.1:3001](http://127.0.0.1:3001). Le port 3001 permet de garder le serveur de développement sur le port 3000. Pour le changer, définir `FRONTEND_PORT` dans le fichier `.env` du backend.
 
 Le conteneur Next.js appelle Spring Boot via `API_SERVER_URL=http://backend:8080/api/v1`. Ce Compose est prévu pour un accès HTTP local. Pour un déploiement HTTPS, garder les cookies sécurisés en omettant `S7HAB_LOCAL_HTTP`.
+
+## Jenkins
+
+Créer un job Pipeline distinct pour le dépôt frontend. Choisir **Pipeline script from SCM**, configurer le dépôt Git du frontend et la branche à construire, puis utiliser le chemin `Jenkinsfile`.
+
+Sur Jenkins, configurer une installation Node.js 22 nommée `node-22` dans **Manage Jenkins > Tools** avec le plugin NodeJS. Le job utilise aussi les plugins Pipeline, Git et JUnit et un agent Linux avec `sh` et `tar`, comme le pipeline backend pour les commandes shell.
+
+Le pipeline installe les dépendances via le fichier de verrouillage, exécute ESLint, TypeScript et les tests Node, puis publie les résultats JUnit. Il archive `s7hab-frontend.tar.gz` après un build réussi. L'archive contient le serveur Next.js autonome et ses ressources. Après extraction sur un hôte Linux compatible avec l'agent de build, lancer `node server.js` avec la configuration d'environnement du déploiement, notamment `API_SERVER_URL`.
