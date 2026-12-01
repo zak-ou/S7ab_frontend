@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,7 +36,7 @@ export function RegisterForm() {
       <Input required label="Confirmer le mot de passe" type="password" autoComplete="new-password" {...register("confirmation")} error={errors.confirmation?.message} />
       {errors.root && <p role="alert" className="text-red-800">{errors.root.message}</p>}
       <SubmitButton pending={isSubmitting} label="Créer mon compte" />
-      {success && <p role="status">Demande prise en compte. Vous pouvez maintenant vous connecter.</p>}
+      {success && <p role="status">Demande prise en compte. <Link href="/login" className="font-semibold text-primary underline">Connectez-vous pour accéder à votre espace.</Link></p>}
     </form>
   );
 }
